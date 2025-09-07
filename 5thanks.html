@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halaman Terakhir</title>
+  <link rel="stylesheet" href="5thanks.css">
+</head>
+<body>
+
+  <!-- Overlay Transisi -->
+  <div class="page-transition"></div>
+
+  <!-- Gambar full screen -->
+  <div class="full-photo">
+    <img src="assets/thanks.png" alt="Foto Terakhir">
+  </div>
+
+  <script>
+    // Transisi masuk halaman
+    window.onload = () => {
+      const transition = document.querySelector('.page-transition');
+      setTimeout(() => {
+        transition.classList.add('hide');
+      }, 200);
+    };
+  </script>
+</body>
+</html>

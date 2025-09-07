@@ -1,0 +1,250 @@
+/* Reset default style */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #4c0a0a, #000); /* pilih salah satu warna gradient */
+    color: white;
+    padding: 20px;
+}
+
+/* =======================
+   BAGIAN PROFILE HEADER
+======================= */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;              /* jarak lebih lega */
+    margin-bottom: 50px;    /* lebih besar */
+    padding: 20px 0;
+}
+
+.profile-pic {
+    width: 160px;           /* diperbesar */
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-info .profile-label {
+    font-size: 16px;        /* sedikit lebih besar */
+    opacity: 0.7;
+}
+
+.profile-info .profile-name {
+    font-size: 64px;        /* lebih besar */
+    font-weight: bold;
+}
+
+.profile-info .dot {
+    color: white;
+}
+
+.profile-meta {
+    font-size: 16px;        /* sedikit lebih besar */
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+/* =======================
+   FOLLOW BUTTON
+======================= */
+.follow-btn {
+    background-color: white;
+    color: black;
+    padding: 12px 24px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+/* =======================
+   PLAYLIST CARD
+======================= */
+.section-title {
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.playlist-grid {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.playlist-card {
+    width: 220px;               /* diperbesar dari 160px */
+    background-color: #121212;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.playlist-card img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.playlist-card:hover {
+    transform: scale(1.05);
+}
+
+.playlist-title {
+    font-weight: bold;
+    font-size: 18px;            /* lebih besar */
+}
+
+.playlist-author {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* =======================
+   TABEL LAGU
+======================= */
+table {
+    width: 100%;                /* biar full lebar layar */
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 16px;            /* diperbesar */
+}
+
+thead th {
+    text-align: left;
+    font-weight: normal;
+    opacity: 0.7;
+    padding-bottom: 15px;
+    font-size: 15px;
+}
+
+td, th {
+    padding: 15px 10px;         /* lebih lega */
+}
+
+.song-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;                  /* lebih lebar */
+}
+
+.song-info img {
+    width: 55px;                /* diperbesar dari 40px */
+    height: 55px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.title {
+    font-weight: bold;
+    font-size: 16px;            /* diperbesar */
+    margin-bottom: 2px;
+}
+
+.artist {
+    font-size: 14px;            /* diperbesar */
+    opacity: 0.8;
+}
+
+.right {
+    text-align: right;
+}
+
+
+/* ===== Modal CSS ===== */
+.modal {
+  display: none; /* hidden by default */
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 10px;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
+
+/* Tombol Back (pojok kiri atas, gaya iOS) */
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  padding: 10px 18px;
+  border-radius: 24px;
+  font-size: 15px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.back-btn:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+}
+
+
+/* ===== Overlay transisi masuk ===== */
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: #111;
+  z-index: 9998;
+  transition: opacity 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.transition-overlay.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+
+/* ===== Page Transition (geser hitam) ===== */
+.page-transition {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: #111;
+  z-index: 9999;
+  transform: translateX(100%);
+  transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.page-transition.active {
+  transform: translateX(0);
+}

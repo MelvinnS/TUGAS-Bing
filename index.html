@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Moklet Serve Experience</title>
+  <link rel="stylesheet" href="1Opening.css">
+</head>
+<body class="page-transition">
+  <main class="wrap">
+    <h1 class="title">Moklet Serve Experience</h1>
+
+    <div class="subtitle">
+      <img src="assets/logo.png" alt="Spotify logo">
+      <span>Group 1</span>
+    </div>
+
+    <a class="play-button" href="2Table.html">Play</a>
+  </main>
+
+  <div class="transition-overlay"></div>
+
+  <script>
+    const playBtn = document.querySelector(".play-button");
+    const overlay = document.querySelector(".transition-overlay");
+
+    playBtn.addEventListener("click", function(e){
+      e.preventDefault();
+      overlay.classList.add("active");
+      document.body.classList.add("fade-out");
+
+      setTimeout(() => {
+        window.location.href = playBtn.href;
+      }, 1200); // sama dengan durasi animasi
+    });
+
+    // Saat halaman baru dibuka, kasih animasi fade-in
+    window.addEventListener("pageshow", () => {
+      document.body.classList.add("fade-in");
+    });
+  </script>
+</body>
+</html>

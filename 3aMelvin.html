@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FallSkie. | Profile</title>
+  <link rel="stylesheet" href="3aMelvin.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Baris lagu interaktif */
+    .playable { cursor: pointer; }
+    .playable:hover { background-color: rgba(255, 255, 255, 0.1); }
+
+    /* ===== Popup tanpa overlay gelap ===== */
+    .modal{
+      /* HIDDEN by default */
+      display: none;              /* <- ini kunci, jangan ditimpa */
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      background: transparent;    /* tidak menghitamkan background */
+      pointer-events: none;       /* saat hidden, tidak blokir klik */
+    }
+    .modal.show{
+      display: flex;              /* tampil hanya saat .show ada */
+      pointer-events: auto;
+    }
+    .modal-content{
+      max-width: 70%;
+      max-height: 80dvh;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      transform: scale(.9);
+      opacity: 0;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .modal.show .modal-content{
+      transform: scale(1);
+      opacity: 1;
+    }
+    .close{
+      position: absolute;
+      top: 20px; right: 24px;
+      width: 36px; height: 36px;
+      border-radius: 999px;
+      background: #fff;
+      color: #222;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 36px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,.2);
+      user-select: none;
+    }
+    .close:hover{ background:#eee; }
+  </style>
+</head>
+<body>
+
+  <div class="page-transition active"></div>
+
+    <!-- Tombol Back -->
+  <a href="3a.html" class="back-btn">← Back</a>
+
+  <br>
+  <br>
+
+  <header class="profile-header">
+    <img src="assets/melvin5.png" alt="Profile Picture" class="profile-pic">
+    <div class="profile-info">
+      <p class="profile-label">Profile</p>
+      <h1 class="profile-name">Melvin<span class="dot">.</span></h1>
+      <p class="profile-meta">14 Public Playlists • 6 Followers • 2008 Following</p>
+    </div>
+  </header>
+
+  <main>
+    <button class="follow-btn">Follow</button>
+
+    <h2 class="section-title">Public Playlists</h2>
+
+    <!-- Card playlist -->
+    <div class="playlist-card" onclick="openModal()">
+      <img src="assets/mevin4.png" alt="cover">
+      <div class="playlist-title">1. Melvin</div>
+    </div>
+
+    <!-- Popup (awal tersembunyi) -->
+    <div id="imageModal" class="modal" onclick="closeOnBackdrop(event)" aria-hidden="true">
+      <span class="close" onclick="closeModal()" aria-label="Close">&times;</span>
+      <img class="modal-content" id="modalImg" alt="preview">
+    </div>
+  </main>
+
+  <br><br>
+
+  <!-- Play dan list lagu fav -->
+  <main>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Lagu Earlene Banget</th>
+          <th>Album</th>
+          <th class="right">⏱</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td class="song-info">
+            <img src="assets/lagu1.jpeg" alt="Mabagal">
+            <div>
+              <p class="title">Born To Die</p>
+              <p class="artist">Lana Del Rey</p>
+            </div>
+          </td>
+          <td>Earlene</td>
+          <td class="right">4:45</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td class="song-info">
+            <img src="assets/lagu2.jpeg" alt="Concrete Boys">
+            <div>
+              <p class="title">Margaret (feat.bleachers)</p>
+              <p class="artist">Lana Del Rey</p>
+            </div>
+          </td>
+          <td>Zabrina</td>
+          <td class="right">5:39</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td class="song-info">
+            <img src="assets/lagu3.jpeg" alt="Hell N Back">
+            <div>
+              <p class="title">Cinnamon Girl</p>
+              <p class="artist">Lana Del Rey</p>
+            </div>
+          </td>
+          <td>Ellenn</td>
+          <td class="right">5:00</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td class="song-info">
+            <img src="assets/lagu4.jpeg" alt="All The Stars">
+            <div>
+              <p class="title">National Anthem</p>
+              <p class="artist">Lana Del Rey</p>
+            </div>
+          </td>
+          <td>dedek ell</td>
+          <td class="right">3:50</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <!-- ===== Script (letakkan sebelum </body>) ===== -->
+  <script>
+    // transisi masuk halaman (geser keluar layer hitam)
+    window.addEventListener("load", () => {
+      const overlay = document.querySelector(".page-transition");
+      setTimeout(() => {
+        overlay.classList.remove("active");
+      }, 100); 
+    });
+
+    function openModal(){
+      const modal = document.getElementById('imageModal');
+      const img   = document.getElementById('modalImg');
+      img.src = 'assets/1.png';
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal(){
+      const modal = document.getElementById('imageModal');
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function closeOnBackdrop(e){
+      if (e.target.id === 'imageModal') closeModal();
+    }
+  </script>
+</body>
+</html>

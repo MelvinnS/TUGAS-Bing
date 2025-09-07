@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table of Content</title>
+  <link rel="stylesheet" href="2Table.css">
+</head>
+<body>
+  <!-- Tombol Back -->
+  <a href="index.html" class="back-btn">‹ Back</a>
+
+  <br>
+  <h1>TABLE OF CONTENT</h1>
+  <br>
+  <br>
+  <div class="cards">
+    <div class="card">
+      <h2>#1</h2>
+      <p class="title">group <br> identity <br> introduction</p>
+      <p class="desc">introduction of group<br>members and identity</p>
+      <a href="3a.html" class="btn transition-link">Start now</a>
+
+<!-- Overlay untuk transisi -->
+<div class="transition-overlay"></div>
+
+    </div>
+
+    <div class="card">
+  <h2>#2</h2>
+  <p class="title">beginning <br> of the <br> story</p>
+  <p class="desc">telling the first<br>part of the story</p>
+  <a href="4beginning.html" class="btn transition-link2">Start now</a>
+</div>
+
+<!-- Overlay untuk transisi kedua -->
+<div class="transition-overlay-2"></div>
+
+
+    <div class="card">
+      <h2>#3</h2>
+      <p class="title">middle <br> of the <br> story</p>
+      <p class="desc">telling the middle<br>part of the story</p>
+      <a href="4middle.html" class="btn">Start now</a>
+    </div>
+
+    <!-- Overlay untuk transisi kedua -->
+<div class="transition-overlay-2"></div>
+
+    <div class="card">
+      <h2>#4</h2>
+      <p class="title">ending <br> of the <br> story</p>
+      <p class="desc">telling the ending<br>part of the story</p>
+      <a href="4end.html" class="btn">Start now</a>
+    </div>
+  </div>
+
+  <script>
+document.querySelectorAll('.transition-link').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const overlay = document.querySelector('.transition-overlay');
+    overlay.classList.add('active');
+    setTimeout(() => {
+      window.location.href = this.getAttribute('href');
+    }, 800); // tunggu animasi selesai
+  });
+});
+
+// Untuk tombol StartNow kedua
+document.querySelectorAll('.transition-link2').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const overlay2 = document.querySelector('.transition-overlay-2');
+    overlay2.classList.add('active');
+    setTimeout(() => {
+      window.location.href = this.getAttribute('href');
+    }, 1000); // biar nunggu animasi kotak diagonal selesai
+  });
+});
+</script>
+
+
+
+</body>
+</html>

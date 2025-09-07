@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Transition Page</title>
+  <link rel="stylesheet" href="4middle.css">
+</head>
+<body>
+
+  <!-- Overlay Transisi -->
+  <div class="page-transition"></div>
+
+  <!-- Tombol Back -->
+  <a href="2Table.html" class="back-btn">← Back</a>
+
+  <!-- dekorasi kiri kanan -->
+  <div class="side-deco left"></div>
+  <div class="side-deco right"></div>
+
+  <!-- visualizer bar -->
+  <div class="visualizer">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="container">
+
+    <!-- Slideshow -->
+    <div class="slideshow">
+      <div class="slide active">
+        <img src="assets/lagu1.jpeg" alt="Foto 1">
+      </div>
+      <div class="slide next">
+        <img src="assets/lagu2.jpeg" alt="Foto 2">
+      </div>
+      <div class="slide">
+        <img src="assets/lagu3.jpeg" alt="Foto 3">
+      </div>
+      <div class="slide">
+        <img src="assets/lagu4.jpeg" alt="Foto 4">
+      </div>
+
+      <!-- Text awal -->
+      <div class="text-container">
+        <p class="label">second</p>
+        <h1 class="title">Middle of the story</h1>
+      </div>
+    </div>
+
+    <!-- Deskripsi -->
+    <div class="desc">
+      <p> - Two big days have begun</p>
+      <p>- Evaluation after the big two days</p>
+      <p>- Making reports and doing other tasks</p>
+      <!-- <p>lorepm ipsum anjay gurinjay gelok</p>
+      <p>lorepm ipsum anjay gurinjay gelok</p> -->
+    </div>
+  </div>
+
+  <!-- Kontrol musik -->
+  <div class="music-controls">
+    <div class="time">0:00</div>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <div class="buttons">
+      <button class="prev">⏮</button>
+      <button class="play">▶</button>
+      <button class="next">⏭</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

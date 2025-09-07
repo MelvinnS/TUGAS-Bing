@@ -1,0 +1,155 @@
+/* Background dan font */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #2b0d0d, #111);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: white;
+  text-align: center;
+}
+
+h1 {
+  margin-top: 60px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* Container cards */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 50px;
+}
+
+/* Card style */
+.card {
+  background: white;
+  color: black;
+  width: 180px;          /* slim */
+  min-height: 320px;     /* sedikit lebih tinggi */
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* Teks #1 */
+.card h2 {
+  font-size: 28px;    /* BESAR */
+  font-weight: 900;
+  margin: 0 0 8px 0;
+  text-align: left;
+}
+
+/* Judul perkenalan identitas */
+.card .title {
+  font-size: 20px;    /* diperbesar */
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0 0 10px 0;
+  text-align: left;
+}
+
+/* Deskripsi lorem ipsum */
+.card .desc {
+  font-size: 15px;    /* diperbesar */
+  color: gray;
+  text-align: center;
+  margin: 0 0 16px 0;
+  line-height: 1.4;
+}
+
+/* Tombol */
+.btn {
+  padding: 12px;
+  border: none;
+  border-radius: 24px;
+  background-color: #4e5d4c;
+  color: white;
+  font-size: 15px;   /* lebih besar */
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #3a4639;
+}
+
+/* Tombol back ala iOS */
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: all 0.25s ease;
+}
+
+.back-btn:hover {
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  transform: translateX(-2px);
+}
+
+/* Overlay transisi */
+.transition-overlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: #171717;  /* hijau spotify */
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: width 0.8s cubic-bezier(0.77, 0, 0.175, 1),
+              height 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+  pointer-events: none;
+}
+.transition-overlay.active {
+  width: 3000px;
+  height: 3000px;
+}
+
+/* Overlay transisi kedua */
+.transition-overlay-2 {
+  position: fixed;
+  top: 100%;
+  left: 100%;
+  width: 0;
+  height: 0;
+  background: #4e5d4c; /* warna hijau gelap biar beda */
+  transform: translate(-50%, -50%) rotate(45deg);
+  z-index: 9999;
+  transition: width 0.9s cubic-bezier(0.77, 0, 0.175, 1),
+              height 0.9s cubic-bezier(0.77, 0, 0.175, 1),
+              top 0.9s cubic-bezier(0.77, 0, 0.175, 1),
+              left 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+  pointer-events: none;
+}
+
+.transition-overlay-2.active {
+  top: 50%;
+  left: 50%;
+  width: 3000px;
+  height: 3000px;
+}

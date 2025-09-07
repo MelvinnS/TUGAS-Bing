@@ -1,0 +1,279 @@
+/* ===== Reset dasar ===== */
+* { box-sizing: border-box; margin:0; padding:0; }
+html,body { height: 100%; }
+
+/* ===== Variabel warna & ukuran ===== */
+:root{
+  --bg-top: #6f6363;
+  --bg-mid: #3b3333;
+  --bg-bottom: #111;
+  --accent: #1DB954;
+  --text: #ffffff;
+  --muted: rgba(255,255,255,0.75);
+  --container-width: 1200px; /* ubah kalau mau lebih lebar/sempit */
+}
+
+/* ===== Body & background (diperhalus supaya tidak patah) ===== */
+body{
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg,
+              var(--bg-top) 0%,
+              var(--bg-mid) 45%,
+              var(--bg-bottom) 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.35;
+}
+
+/* optional kecil untuk mengurangi banding (noise overlay) */
+body::after{
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: 0.08; /* atur kecil supaya subtle */
+  z-index: 0;
+}
+
+/* ===== Profile header ===== */
+.profile-header{
+  max-width: var(--container-width);
+  margin: 48px auto 28px;
+  padding: 32px;
+  display: flex;
+  gap: 36px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* foto profil besar */
+.profile-pic{
+  width: 200px;         /* lebih besar */
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border: 6px solid rgba(255,255,255,0.06);
+}
+
+/* info teks profile (lebih besar agar kanan tidak kosong) */
+.profile-info{
+  flex: 1;
+  min-width: 0;
+}
+
+/* label kecil "Profile" */
+.profile-info .label{
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
+  margin-bottom: 6px;
+  text-transform: capitalize;
+}
+
+/* nama besar */
+.profile-info .name{
+  font-size: 84px; /* diperbesar */
+  line-height: 0.95;
+  margin: 0 0 10px 0;
+  font-weight: 800;
+  letter-spacing: -1px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* hati kecil di nama */
+.profile-info .heart{
+  font-size: 0.6em;
+  color: rgba(255,255,255,0.95);
+  border: 2px solid rgba(255,255,255,0.25);
+  padding: 6px 8px;
+  border-radius: 6px;
+  transform: translateY(-2px);
+}
+
+/* statistik */
+.profile-info .stats{
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+/* tombol following */
+.follow-btn{
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.95);
+  color: #000;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.follow-btn:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.45);
+}
+
+/* ===== Playlists section ===== */
+.playlists-section{
+  max-width: var(--container-width);
+  margin: 10px auto 80px;
+  padding: 24px;
+  z-index: 1;
+  position: relative;
+}
+
+/* judul section */
+.playlists-section h2{
+  font-size: 32px;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+/* grid playlist — 5 kolom agar memenuhi lebar */
+.playlists{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+/* kartu playlist lebih besar */
+.playlist-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.08));
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform .22s cubic-bezier(.2,.9,.2,1), box-shadow .22s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+
+/* image area */
+.playlist-card img{
+  display: block;
+  width: 100%;
+  height: 260px; /* lebih besar supaya memenuhi halaman */
+  object-fit: cover;
+}
+
+/* judul playlist */
+.playlist-title{
+  padding: 12px;
+  font-size: 16px;
+  color: #fff;
+  background: transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* hover efek */
+.playlist-card:hover{
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+}
+
+/* ===== Responsive fallback kecil (jika jendela diperkecil) ===== */
+@media (max-width: 1200px){
+  .profile-header{ padding: 24px; margin: 28px auto; }
+  .profile-pic{ width: 170px; height:170px; }
+  .profile-info .name{ font-size: 64px; }
+  .playlists{ grid-template-columns: repeat(3, 1fr); }
+  .playlist-card img{ height: 220px; }
+}
+
+@media (max-width: 800px){
+  .profile-header{ flex-direction: column; align-items: center; text-align:center; gap: 18px; }
+  .profile-info .name{ font-size: 40px; }
+  .playlists{ grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .playlist-card img{ height: 180px; }
+  .profile-pic{ width: 130px; height:130px; }
+}
+
+/* Tombol Back (pojok kiri atas, gaya iOS) */
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  padding: 10px 18px;
+  border-radius: 24px;
+  font-size: 15px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.back-btn:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+}
+
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: #111;
+  z-index: 9998;
+  transition: opacity 0.5s ease;
+}
+
+.transition-overlay.hide {
+  opacity: 0;
+  pointer-events: none; /* biar gak nutup card */
+}
+
+.page-transition {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100%;
+  background: #111;
+  z-index: 9999;
+  transition: right 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.page-transition.active {
+  right: 0;
+}
+
+
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: #171717;
+  z-index: 9998;
+  transition: opacity 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.transition-overlay.hide {
+  opacity: 0;
+  pointer-events: none; /* biar gak nutup card */
+}
+
+.page-transition {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100%;
+  background: #111;
+  z-index: 9999;
+  transition: right 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.page-transition.active {
+  right: 0;
+}

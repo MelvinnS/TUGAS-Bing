@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spotify Profile Clone</title>
+  <link rel="stylesheet" href="3a.css">
+</head>
+<body>
+
+  <!-- Overlay masuk/keluar -->
+  <div class="transition-overlay"></div>
+  <div class="page-transition"></div> <!-- overlay transisi halaman -->
+
+  <!-- Tombol Back -->
+  <a href="2Table.html" class="back-btn">← Back</a>
+
+  <header class="profile-header">
+    <img src="assets/anjing.png" alt="Profile Picture" class="profile-pic">
+    <div class="profile-info">
+      <p class="label">Profile</p>
+      <h1 class="name">Hama Group<span class="heart">♡</span></h1>
+      <p class="stats">
+        4 Public Playlists • <strong>27 Followers</strong> • <strong>25 Following</strong> • (Follows you)
+      </p>
+      <div class="controls">
+        <button class="follow-btn">Following</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="playlists-section">
+    <h2>Public Playlists</h2>
+
+    <div class="playlists">
+      <a href="3aMelvin.html" class="playlist-card transition-link">
+        <img src="assets/melvin1.png" alt="xo">
+        <p class="playlist-title">Melvin</p>
+      </a>
+
+      <a href="3aTegar.html" class="playlist-card transition-link">
+        <img src="assets/tegar1.jpg" alt="ur the main character in">
+        <p class="playlist-title">Tegar</p>
+      </a>
+
+      <a href="3aAlvaro.html" class="playlist-card transition-link">
+        <img src="assets/alvaro1.jpg" alt="peony petal daydreams">
+        <p class="playlist-title">Alvaro</p>
+      </a>
+
+      <a href="3aBintang.html" class="playlist-card transition-link">
+        <img src="assets/bintang1.jpg" alt="depressed poets">
+        <p class="playlist-title">Bintang</p>
+      </a>
+
+      <a href="3aReva.html" class="playlist-card transition-link">
+        <img src="assets/reva1.jpg" alt="earlene">
+        <p class="playlist-title">Reva</p>
+      </a>
+    </div>
+  </main>
+
+  <script>
+  window.addEventListener("load", () => {
+    const overlay = document.querySelector(".transition-overlay");
+    setTimeout(() => {
+      overlay.classList.add("hide");
+    }, 150);
+  });
+
+  // animasi transisi saat klik card
+  document.querySelectorAll('.transition-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const pageOverlay = document.querySelector('.page-transition');
+      pageOverlay.classList.add('active');
+
+      // tunggu animasi selesai, baru pindah halaman
+      pageOverlay.addEventListener('transitionend', () => {
+        window.location.href = this.getAttribute('href');
+      }, { once: true });
+    });
+  });
+  </script>
+
+</body>
+</html>
